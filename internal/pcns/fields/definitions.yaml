@@ -1,0 +1,150 @@
+fields:
+  - code: "4C"
+    metric:
+      name: input_line_volts
+      help: UPS input line voltage
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "4F"
+    metric:
+      name: output_line_volts
+      help: UPS output line voltage
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "09"
+    metric:
+      name: output_frequency_hertz
+      help: UPS output frequency
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "46"
+    metric:
+      name: input_frequency_hertz
+      help: UPS input frequency
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "42"
+    metric:
+      name: battery_voltage_volts
+      help: UPS battery voltage
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "43"
+    metric:
+      name: battery_temperature_celsius
+      help: UPS battery temperature
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "39"
+    metric:
+      name: line_quality_status
+      help: UPS line quality status
+      type: gauge
+    value:
+      encoding: hex
+
+  - code: "47"
+    metric:
+      name: transfer_cause
+      help: UPS transfer cause
+      type: gauge
+      labels:
+        - cause
+    value:
+      encoding: custom
+      method: transferCauseObservations
+
+  - code: "50"
+    metric:
+      name: output_watts_percent
+      help: UPS output watts as a percentage of capacity
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "5C"
+    metric:
+      name: output_va_percent
+      help: UPS output volt-amps as a percentage of capacity
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "6A"
+    metric:
+      name: battery_runtime_remaining_minutes
+      help: UPS battery runtime remaining
+      type: gauge
+    value:
+      encoding: int
+
+  - code: "66"
+    metric:
+      name: battery_capacity_percent
+      help: UPS battery capacity percentage
+      type: gauge
+    value:
+      encoding: float
+
+  - code: "6F"
+    metric:
+      name: nominal_input_voltage_volts
+      help: UPS nominal input voltage
+      type: gauge
+    value:
+      encoding: int
+
+  - code: "6D"
+    metric:
+      name: ups_manufacture_date_seconds
+      help: UPS manufacture date as a Unix timestamp
+      type: gauge
+    value:
+      encoding: date_epoch
+
+  - code: "51"
+    metric:
+      name: output_state
+      help: UPS output state
+      type: gauge
+      labels:
+        - state
+    value:
+      encoding: custom
+      method: outputStateObservations
+
+info_metrics:
+  - metric:
+      name: ups_info
+      help: UPS identity information
+    labels:
+      - name: model
+        field: "01"
+      - name: serial_number
+        field: "6E"
+      - name: firmware_revision
+        field: "62"
+      - name: ups_id
+        field: "63"
+      - name: ups_sku
+        field: UPS_SKU
+      - name: nmc_sku
+        field: NMC_SKU
+      - name: nmc_firmware
+        field: NMC_FW
+      - name: manufacture_date
+        field: "6D"
+      - name: last_battery_replacement_date
+        field: "78"

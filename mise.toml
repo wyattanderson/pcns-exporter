@@ -1,0 +1,24 @@
+[settings]
+lockfile = true
+idiomatic_version_file_enable_tools = ["go"]
+
+[tasks.build]
+description = "Build all packages"
+run = "go build ."
+
+[tasks.test]
+description = "Run unit tests"
+run = "go test -race ./..."
+
+[tasks.lint]
+run = "golangci-lint run"
+
+[tasks.fmt]
+run = "golangci-lint fmt"
+
+[tasks.snapshot]
+run = "goreleaser release --snapshot --clean"
+
+[tools]
+"go:github.com/goreleaser/goreleaser/v2" = "latest"
+golangci-lint = "latest"

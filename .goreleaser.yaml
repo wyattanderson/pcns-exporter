@@ -1,0 +1,58 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: .
+    ldflags:
+      - -X main.version={{.Version}}
+    goos:
+      - linux
+    goarch:
+      - amd64
+
+archives:
+  - formats: binary
+    # this name template makes the OS and Arch compatible with the results of `uname`.
+    name_template: >-
+      {{ .ProjectName }}-
+      {{- tolower .Os }}-
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end }}
+
+nfpms:
+  - maintainer: Wyatt Anderson <wanderson@gmail.com>
+    license: MIT
+    homepage: https://github.com/wyattanderson/pcns-exporter
+    # description: >-
+    #   An OpenStack and EC2 IMDS (Instance Metadata Service) compatible metadata
+    #   service for virtual machines running in Proxmox.
+    formats:
+      - deb
+      - rpm
+    bindir: /usr/bin
+    contents:
+      - src: release/linux/usr/lib/systemd/system/pcns-exporter.service
+        dst: /usr/lib/systemd/system/pcns-exporter.service
+        file_info:
+          mode: 0644
+    deb:
+      compression: zstd
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+release:
+  footer: >-
+
+    ---
+
+    Released by [GoReleaser](https://github.com/goreleaser/goreleaser).
